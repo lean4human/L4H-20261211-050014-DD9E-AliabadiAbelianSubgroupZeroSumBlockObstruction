@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Abelian ambient groups and the one element group both satisfy the hypothesis.",
+      "clause": "finite-group",
+      "conclusion": "The construction is required uniformly over this class of finite groups.",
+      "definitions": "The group structure supplies multiplication and identity. The finite carrier supplies its order.",
+      "dependencies": "Any finite group has a small finite carrier presentation up to isomorphism that transports the construction.",
+      "hypotheses": "Finiteness is the only substantive hypothesis on the ambient group.",
+      "nonvacuity": "A cyclic group of order two provides a nontrivial input and allows its own full subgroup.",
+      "quantifiers": "Every finite ambient group is quantified before the subgroup and the witness are supplied.",
+      "scope_and_credit": "Aliabadi fixes a finite group in the first sentence of Problem Seven dot Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial subgroup is always allowed and the full subgroup is allowed when the ambient group is abelian.",
+      "clause": "specified-abelian-subgroup",
+      "conclusion": "The witness must work for that particular subgroup. Choosing a different subgroup cannot meet the requirement.",
+      "definitions": "The subgroup type consists of ambient elements belonging to the subgroup with the induced group law.",
+      "dependencies": "The subgroup multiplication is induced by inclusion and is commutative, making block products independent of their ordering.",
+      "hypotheses": "The specified subgroup is abelian. Its finiteness follows from ambient finiteness.",
+      "nonvacuity": "Every group has the trivial subgroup, which satisfies the commutativity assumption directly.",
+      "quantifiers": "The subgroup is universally specified after the group and before choosing the multiset.",
+      "scope_and_credit": "Both Problem Seven dot Four and Corollary Four dot Two start from a specified abelian subgroup.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ambient group is nonempty. The empty multiset cannot meet its positive size.",
+      "clause": "supported-witness-cardinality",
+      "conclusion": "The witness must satisfy support and size together with the projected product condition and the prohibition of a partition.",
+      "definitions": "The multiset element type enforces subgroup support. Cardinality counts each occurrence.",
+      "dependencies": "Definition Two dot One and Corollary Four dot Two use multisets of ambient cardinality and count multiplicities.",
+      "hypotheses": "The candidate has size equal to the order of the ambient group under the cited quotient realization conventions.",
+      "nonvacuity": "Repeating the subgroup identity to ambient group order meets support, size and the projected product condition.",
+      "quantifiers": "One existential witness is chosen after the input pair and serves in every conjunct.",
+      "scope_and_credit": "Problem Seven dot Four gives the support and cites the corollary that supplies the size convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the subgroup lies in the ambient commutator subgroup, every entry maps to the quotient identity.",
+      "clause": "canonical-ambient-projection",
+      "conclusion": "The map preserves occurrences and yields the multiset whose product is taken in the ambient abelianization.",
+      "definitions": "Subgroup coercion into the ambient group gives the domain of the canonical abelianization map.",
+      "dependencies": "Proposition Two dot Three specifies the quotient map. Lean first coerces each subgroup entry to the ambient group.",
+      "hypotheses": "Membership in the subgroup supplies a valid ambient element for the map, with no injectivity condition.",
+      "nonvacuity": "The projection is defined on all entries, including repeated identities, which remain repeated.",
+      "quantifiers": "The projection is determined by the ambient group and applies to each occurrence in the chosen witness.",
+      "scope_and_credit": "The ambient abelianization is the one explicitly named in Aliabadi’s construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In an abelian ambient group the projection has trivial kernel, so the ambient product is also the identity.",
+      "clause": "projected-total-product",
+      "conclusion": "The projected product equals the quotient identity. The witness does not need an ordering with identity product in the ambient group.",
+      "definitions": "The product is taken in the commutative ambient quotient and is independent of the chosen enumeration.",
+      "dependencies": "Proposition Two dot Three states the projected condition and the introduction recalls Hall sufficiency for abelian groups.",
+      "hypotheses": "The identity condition applies to the same multiset satisfying the required support and size.",
+      "nonvacuity": "An identity multiset of the prescribed size gives a trivial projected product.",
+      "quantifiers": "The product ranges over all occurrences of the selected witness after applying the given projection.",
+      "scope_and_credit": "Hall supplies abelian sufficiency for the written refutation. The target itself only states the product condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal values may occur in several blocks if they have enough occurrences in the witness.",
+      "clause": "no-partition-with-multiplicity",
+      "conclusion": "The negation covers the conjunction of multiset equality, block count, and the two conditions on every member block.",
+      "definitions": "Flattening a block list and forgetting order gives the multiset of all its occurrences.",
+      "dependencies": "Listing the occurrences in each submultiset represents any finite multiset partition. The abelian group law makes that order harmless.",
+      "hypotheses": "Block entries belong to the same subgroup and flattened occurrence counts equal the original witness counts.",
+      "nonvacuity": "The identity multiset has a partition of the prescribed size and product, so the negated condition is substantive.",
+      "quantifiers": "For the chosen witness the statement denies existence of a block list satisfying the conjunction of partition obligations.",
+      "scope_and_credit": "Aliabadi states this obstruction in Problem Seven dot Four and invokes Corollary Four dot Two to interpret it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full subgroup has index one. The trivial subgroup has index equal to the ambient order.",
+      "clause": "subgroup-index-count",
+      "conclusion": "The block count is tested jointly with flattening and every block size and product requirement.",
+      "definitions": "The subgroup index counts cosets and equals the cardinality of the ambient group divided by the subgroup order.",
+      "dependencies": "Lagrange’s theorem identifies the cardinality ratio with the index. The size and flattening equations also force this count.",
+      "hypotheses": "The subgroup order is positive and divides the ambient order, so the natural number division is exact.",
+      "nonvacuity": "The positive index allows the identity multiset to split into exactly the prescribed number of identity blocks.",
+      "quantifiers": "Every candidate partition uses a block count completely determined by the given pair.",
+      "scope_and_credit": "Corollary Four dot Two explicitly prescribes this block count in the source context.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a subgroup of order one each block is a singleton identity and automatically has identity product.",
+      "clause": "every-block-size-and-product",
+      "conclusion": "Each block must contain exactly the subgroup order in entries and their product must equal the subgroup identity.",
+      "definitions": "List length counts the elements with multiplicity and list product uses the subgroup multiplication.",
+      "dependencies": "Corollary Four dot Two supplies the local conditions that Lean expresses with length and product.",
+      "hypotheses": "The abelian hypothesis on the subgroup makes each product independent of any chosen block enumeration.",
+      "nonvacuity": "Repeating the identity as many times as the subgroup order gives an explicit block meeting both local conditions.",
+      "quantifiers": "Each block in a prospective partition must satisfy both conditions, including a block that occurs more than once.",
+      "scope_and_credit": "The paper calls these zero sum blocks in Problem Seven dot Four and writes their condition multiplicatively in the corollary.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "32a3a03492c0b558783f3a7aa6f5daf2010c9c78347283a725a2f9b9f7eda48e",
+  "repository": "lean4human/L4H-20261211-050014-DD9E-AliabadiAbelianSubgroupZeroSumBlockObstruction",
+  "reviewer_operation": "site-review-FOw3TFzIqQbJMiKiBTP60jmrcqkhHcPisBKEZIz8zdc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Aliabadi first fixes a finite group and an abelian subgroup in Problem Seven dot Four. The question requires subgroup support, identity product in the ambient abelianization and absence of zero sum blocks. The immediately cited Corollary Four dot Two specifies the multiset cardinality, the subgroup index and the two requirements on each block. The conventions in Section Two count occurrences, and Proposition Two dot Three specifies the canonical ambient projection. Every obligation appears in the frozen target. An abelian ambient group has trivial commutator subgroup, so the projected product condition gives identity product in the ambient group. Hall’s sufficiency gives quotient realizability for that admissible input, and Aliabadi’s corollary supplies the prescribed partition for every candidate. A cyclic group of order two with its full subgroup is such an input pair, which refutes the universal existence statement.",
+  "source_digest": "a6f34d910a68f1292e832a31b1816f7c99e09a170663bfa9c81dd15efc26b35b",
+  "target_id": "proposition"
+}
