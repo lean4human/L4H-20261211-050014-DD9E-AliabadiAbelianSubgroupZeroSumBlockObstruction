@@ -30,9 +30,9 @@
         ],
         "locator": "Section Seven, Problem Seven dot Four, page seventeen.",
         "path": "README.md",
-        "prior_credit": "Mohsen Aliabadi posed the construction and proved the subgroup partition criterion used to interpret it. Proposition Two dot Three gives the abelianization condition and Corollary Four dot Two specifies the block sizes and their products.",
-        "revision": "b2f747d5f94945a39a953ae679cdbed3b75718c7",
-        "sha256": "1cd6ceaf2347ad004e0012de9136028a78a011549bd7e7f29299da646642605d"
+        "prior_credit": "Mohsen Aliabadi posed the construction and proved the subgroup partition criterion. The paper recalls Marshall Hall Jr.'s theorem on quotient realizability in finite abelian groups. For an abelian ambient group the theorem gives quotient realizability from the projected product condition, and the corollary then gives the required block partition. This refutes the universal existence reading of the construction.",
+        "revision": "2a5596e92dd45e65c39edd449de1499179dac14d",
+        "sha256": "a6f34d910a68f1292e832a31b1816f7c99e09a170663bfa9c81dd15efc26b35b"
       },
       "state": "preparing",
       "target_digest": "05c560c907ace4251166a52b1d4bdb59a6ea98328bbabf3f18422cbf0809763e"
