@@ -21,3 +21,19 @@ The portal freezes the statement below and registers the exact [Lean target](../
 ## Definitions and assumptions
 
     Let $G$ be an arbitrary finite group and $H\leq G$ an abelian subgroup. Let $\pi:G\to G/[G,G]$ be the canonical projection to the abelianization. All multisets and products count occurrences with multiplicity.
+
+## Source attribution
+
+Authors: Mohsen Aliabadi
+
+Location: Section Seven, Problem Seven dot Four, page seventeen.
+
+Mohsen Aliabadi posed the construction and proved the subgroup partition criterion. The paper recalls Marshall Hall Jr.'s theorem on quotient realizability in finite abelian groups. For an abelian ambient group the theorem gives quotient realizability from the projected product condition, and the corollary then gives the required block partition. This refutes the universal existence reading of the construction.
+
+Previous manuscript commit: `b2f747d5f94945a39a953ae679cdbed3b75718c7`
+
+## 中文题面
+
+对给定的 $(G,H)$，构造由 $H$ 中元素组成的多重集 $A$，使得 $|A|=|G|$ 且
+$$\prod_{a\in A}\pi(a)=1$$
+在 $G$ 的阿贝尔化中成立，并且 $A$ 无法按多重集划分成 $[G:H]$ 个块 $A_j$，使每一块都满足 $|A_j|=|H|$ 且在 $H$ 中有 $\prod_{a\in A_j}a=1$。
