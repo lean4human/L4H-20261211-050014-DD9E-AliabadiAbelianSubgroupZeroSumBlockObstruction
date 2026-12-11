@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-050014-DD9E-AliabadiAbelianSubgroupZeroSumBlockObstruction",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For the given pair $(G,H)$, construct a multiset $A$ of elements of $H$ with $|A|=|G|$ such that\n$$\\prod_{a\\in A}\\pi(a)=1$$\nin the abelianization of $G$, and such that $A$ has no partition as a multiset into $[G:H]$ blocks $A_j$ for which every block has $|A_j|=|H|$ and $\\prod_{a\\in A_j}a=1$ in $H$.",
+          "title": "Constructing a zero-sum block obstruction in a specified abelian subgroup",
+          "value": "The question asks for a subgroup-supported obstruction for a specified ambient group and abelian subgroup. It connects the ambient abelianization condition with zero-sum partitions inside the subgroup."
+        },
+        "zh": {
+          "statement": "对给定的 $(G,H)$，构造由 $H$ 中元素组成的多重集 $A$，使得 $|A|=|G|$ 且\n$$\\prod_{a\\in A}\\pi(a)=1$$\n在 $G$ 的阿贝尔化中成立，并且 $A$ 无法按多重集划分成 $[G:H]$ 个块 $A_j$，使每一块都满足 $|A_j|=|H|$ 且在 $H$ 中有 $\\prod_{a\\in A_j}a=1$。",
+          "title": "在指定阿贝尔子群中构造无法划分为零和块的多重集",
+          "value": "原题要求对指定的环境群和阿贝尔子群构造一个支撑在该子群内的障碍，将环境群的阿贝尔化条件与子群内部的零和划分联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohsen Aliabadi"
+        ],
+        "locator": "Section Seven, Problem Seven dot Four, page seventeen.",
+        "path": "README.md",
+        "prior_credit": "Mohsen Aliabadi posed the construction and proved the subgroup partition criterion used to interpret it. Proposition Two dot Three gives the abelianization condition and Corollary Four dot Two specifies the block sizes and their products.",
+        "revision": "b2f747d5f94945a39a953ae679cdbed3b75718c7",
+        "sha256": "1cd6ceaf2347ad004e0012de9136028a78a011549bd7e7f29299da646642605d"
+      },
+      "state": "preparing",
+      "target_digest": "05c560c907ace4251166a52b1d4bdb59a6ea98328bbabf3f18422cbf0809763e"
+    }
+  }
 }
