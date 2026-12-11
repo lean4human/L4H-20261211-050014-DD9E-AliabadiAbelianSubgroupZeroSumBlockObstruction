@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be an arbitrary finite group",
+      "id": "finite-group",
+      "lean_fragment": "∀ (G : Type) [Group G] [Fintype G],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$H\\leq G$ an abelian subgroup",
+      "id": "specified-abelian-subgroup",
+      "lean_fragment": "∀ (H : Subgroup G) [Fintype H],\n      IsMulCommutative H →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "construct a multiset $A$ of elements of $H$ with $|A|=|G|$ such that",
+      "id": "supported-witness-cardinality",
+      "lean_fragment": "∃ A : Multiset H,\n          A.card = Fintype.card G ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\pi:G\\to G/[G,G]$ be the canonical projection to the abelianization.",
+      "id": "canonical-ambient-projection",
+      "lean_fragment": "(A.map (fun h : H => Abelianization.of (h : G)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\prod_{a\\in A}\\pi(a)=1$$\nin the abelianization of $G$",
+      "id": "projected-total-product",
+      "lean_fragment": "(A.map (fun h : H => Abelianization.of (h : G))).prod = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$A$ has no partition as a multiset",
+      "id": "no-partition-with-multiplicity",
+      "lean_fragment": "¬ ∃ blocks : List (List H),\n            (blocks.flatten : Multiset H) = A ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "into $[G:H]$ blocks",
+      "id": "subgroup-index-count",
+      "lean_fragment": "blocks.length = Fintype.card G / Fintype.card H ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for which every block has $|A_j|=|H|$ and $\\prod_{a\\in A_j}a=1$ in $H$.",
+      "id": "every-block-size-and-product",
+      "lean_fragment": "∀ block ∈ blocks, block.length = Fintype.card H ∧ block.prod = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2a5596e92dd45e65c39edd449de1499179dac14d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target asks for a witness for every finite group and every specified abelian subgroup. The witness contains as many entries as the ambient group has elements. It counts repeated entries and tests their total product after projection. It rules out a partition into as many blocks as the subgroup index, each with size equal to the subgroup order and identity product in the subgroup.",
+      "credit": "Mohsen Aliabadi posed Problem Seven dot Four and proved the subgroup partition criterion. Marshall Hall Jr. proved the abelian sufficiency recalled by Aliabadi. For an abelian ambient group this sufficiency gives quotient realizability and Aliabadi’s corollary gives the prescribed partition, refuting the universal construction.",
+      "motivation": "The problem asks whether a multiset supported in a specified abelian subgroup can pass the ambient abelianization test and still fail to split into blocks with identity product.",
+      "statement": "For the given pair $(G,H)$, construct a multiset $A$ of elements of $H$ with $|A|=|G|$ such that\n$$\\prod_{a\\in A}\\pi(a)=1$$\nin the abelianization of $G$, and such that $A$ has no partition as a multiset into $[G:H]$ blocks $A_j$ for which every block has $|A_j|=|H|$ and $\\prod_{a\\in A_j}a=1$ in $H$.",
+      "title": "Constructing a zero-sum block obstruction in a specified abelian subgroup"
+    },
+    "zh": {
+      "contribution": "形式化要求对每个有限群及其每个指定的阿贝尔子群给出一个见证。见证的元素总数等于环境群的阶，重复元素按重数计。总乘积在环境群的阿贝尔化中检验。目标排除划分成与子群指数同样多的块，每块大小等于子群阶且在子群内的乘积为单位元。",
+      "credit": "莫赫森·阿利阿巴迪提出第七点四题并证明子群划分判据。小马歇尔·霍尔证明了论文所述的阿贝尔情形充分性。环境群为阿贝尔群时，投影乘积条件保证可商实现，再由阿利阿巴迪的推论得到所规定的划分，从而否证全称构造。",
+      "motivation": "原题问，在给定的阿贝尔子群中，能否构造一个通过环境群阿贝尔化检验却无法划分成乘积为单位元的块的多重集。",
+      "statement": "对给定的 $(G,H)$，构造由 $H$ 中元素组成的多重集 $A$，使得 $|A|=|G|$ 且\n$$\\prod_{a\\in A}\\pi(a)=1$$\n在 $G$ 的阿贝尔化中成立，并且 $A$ 无法按多重集划分成 $[G:H]$ 个块 $A_j$，使每一块都满足 $|A_j|=|H|$ 且在 $H$ 中有 $\\prod_{a\\in A_j}a=1$。",
+      "title": "在指定阿贝尔子群中构造无法划分为零和块的多重集"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-050014-DD9E-AliabadiAbelianSubgroupZeroSumBlockObstruction",
+  "review_scope": {
+    "boundary_cases": "Trivial subgroups are included, and so are full subgroups in abelian groups. A cyclic group of order two with its full subgroup is a counterexample pair by the cited written argument.",
+    "correspondence": {
+      "conclusion": "The frozen proposition requires a witness for every specified pair, with no multiset partition meeting the block count, block size and subgroup product conditions.",
+      "correspondence": "A multiset on the subgroup enforces support. Each occurrence is coerced to the ambient group before projection. The flattening condition accounts for multiplicities, and the cardinality ratio supplies the subgroup index.",
+      "definitions": "The paper counts repeated occurrences. Proposition Two dot Three specifies the canonical ambient projection. Corollary Four dot Two specifies the cardinalities, subgroup index and identity product condition.",
+      "hypotheses": "The ambient group is finite. The specified subgroup is abelian and finite by inclusion. The candidate is supported in the subgroup, has ambient group order and has identity product after projection.",
+      "reviewer": "site-review-FOw3TFzIqQbJMiKiBTP60jmrcqkhHcPisBKEZIz8zdc",
+      "scope": "The target fixes the universal existence reading. Hall sufficiency and Corollary Four dot Two refute that reading. Classification of predetermined pairs in nonabelian ambient groups lies beyond the cited disproof.",
+      "source_statement": "Mohsen Aliabadi’s second arXiv version, Section Seven, Problem Seven dot Four and its following paragraph on page seventeen, asks for an obstructed multiset for a given finite group and its abelian subgroup."
+    },
+    "dependencies": "Definition Two dot One supplies the size and multiplicity conventions. Proposition Two dot Three gives the canonical projection. Corollary Four dot Two gives the partition criterion. The introduction and the paragraph after Problem Seven dot Five recall Hall sufficiency.",
+    "domains": "The domains are finite group carriers and their specified abelian subgroups. Block products use the subgroup law and projected products use the ambient abelianization law.",
+    "nonvacuity": "Repeating the identity provides a multiset satisfying support, size and projected product for each pair. Such a multiset admits a partition, and the literature rules out any obstructed witness for abelian ambient groups.",
+    "preparer": "site-publication-2a5596e92dd45e65c39edd449de1499179dac14d",
+    "reviewer": "site-review-FOw3TFzIqQbJMiKiBTP60jmrcqkhHcPisBKEZIz8zdc",
+    "source_sha256": "a6f34d910a68f1292e832a31b1816f7c99e09a170663bfa9c81dd15efc26b35b",
+    "target_digest": "05c560c907ace4251166a52b1d4bdb59a6ea98328bbabf3f18422cbf0809763e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohsen Aliabadi"
+    ],
+    "locator": "Section Seven, Problem Seven dot Four, page seventeen.",
+    "path": "README.md",
+    "prior_credit": "Mohsen Aliabadi posed the construction and proved the subgroup partition criterion. The paper recalls Marshall Hall Jr.'s theorem on quotient realizability in finite abelian groups. For an abelian ambient group the theorem gives quotient realizability from the projected product condition, and the corollary then gives the required block partition. This refutes the universal existence reading of the construction.",
+    "revision": "2a5596e92dd45e65c39edd449de1499179dac14d",
+    "sha256": "a6f34d910a68f1292e832a31b1816f7c99e09a170663bfa9c81dd15efc26b35b"
+  },
+  "source_digest": "a6f34d910a68f1292e832a31b1816f7c99e09a170663bfa9c81dd15efc26b35b",
+  "sources": {
+    "README.md": {
+      "sha256": "a6f34d910a68f1292e832a31b1816f7c99e09a170663bfa9c81dd15efc26b35b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type) [Group G] [Fintype G],\n    ∀ (H : Subgroup G) [Fintype H],\n      IsMulCommutative H →\n        ∃ A : Multiset H,\n          A.card = Fintype.card G ∧\n          (A.map (fun h : H => Abelianization.of (h : G))).prod = 1 ∧\n          ¬ ∃ blocks : List (List H),\n            (blocks.flatten : Multiset H) = A ∧\n            blocks.length = Fintype.card G / Fintype.card H ∧\n            ∀ block ∈ blocks, block.length = Fintype.card H ∧ block.prod = 1\n",
+    "state": "preparing",
+    "target_digest": "05c560c907ace4251166a52b1d4bdb59a6ea98328bbabf3f18422cbf0809763e"
+  },
+  "target_id": "proposition"
+}

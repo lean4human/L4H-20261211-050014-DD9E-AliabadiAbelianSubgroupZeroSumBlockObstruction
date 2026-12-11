@@ -24,6 +24,30 @@
           "value": "原题要求对指定的环境群和阿贝尔子群构造一个支撑在该子群内的障碍，将环境群的阿贝尔化条件与子群内部的零和划分联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "Trivial subgroups are included, and so are full subgroups in abelian groups. A cyclic group of order two with its full subgroup is a counterexample pair by the cited written argument.",
+        "correspondence": {
+          "conclusion": "The frozen proposition requires a witness for every specified pair, with no multiset partition meeting the block count, block size and subgroup product conditions.",
+          "correspondence": "A multiset on the subgroup enforces support. Each occurrence is coerced to the ambient group before projection. The flattening condition accounts for multiplicities, and the cardinality ratio supplies the subgroup index.",
+          "definitions": "The paper counts repeated occurrences. Proposition Two dot Three specifies the canonical ambient projection. Corollary Four dot Two specifies the cardinalities, subgroup index and identity product condition.",
+          "hypotheses": "The ambient group is finite. The specified subgroup is abelian and finite by inclusion. The candidate is supported in the subgroup, has ambient group order and has identity product after projection.",
+          "reviewer": "site-review-FOw3TFzIqQbJMiKiBTP60jmrcqkhHcPisBKEZIz8zdc",
+          "scope": "The target fixes the universal existence reading. Hall sufficiency and Corollary Four dot Two refute that reading. Classification of predetermined pairs in nonabelian ambient groups lies beyond the cited disproof.",
+          "source_statement": "Mohsen Aliabadi’s second arXiv version, Section Seven, Problem Seven dot Four and its following paragraph on page seventeen, asks for an obstructed multiset for a given finite group and its abelian subgroup."
+        },
+        "dependencies": "Definition Two dot One supplies the size and multiplicity conventions. Proposition Two dot Three gives the canonical projection. Corollary Four dot Two gives the partition criterion. The introduction and the paragraph after Problem Seven dot Five recall Hall sufficiency.",
+        "domains": "The domains are finite group carriers and their specified abelian subgroups. Block products use the subgroup law and projected products use the ambient abelianization law.",
+        "evidence": {
+          "audit_sha256": "545db5787eecf5b2b452298d3b90642d55677114ce3d5777940c83609b7cd5cf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "32a3a03492c0b558783f3a7aa6f5daf2010c9c78347283a725a2f9b9f7eda48e"
+        },
+        "nonvacuity": "Repeating the identity provides a multiset satisfying support, size and projected product for each pair. Such a multiset admits a partition, and the literature rules out any obstructed witness for abelian ambient groups.",
+        "preparer": "site-publication-2a5596e92dd45e65c39edd449de1499179dac14d",
+        "reviewer": "site-review-FOw3TFzIqQbJMiKiBTP60jmrcqkhHcPisBKEZIz8zdc",
+        "source_sha256": "a6f34d910a68f1292e832a31b1816f7c99e09a170663bfa9c81dd15efc26b35b",
+        "target_digest": "05c560c907ace4251166a52b1d4bdb59a6ea98328bbabf3f18422cbf0809763e"
+      },
       "source": {
         "authors": [
           "Mohsen Aliabadi"
@@ -34,7 +58,7 @@
         "revision": "2a5596e92dd45e65c39edd449de1499179dac14d",
         "sha256": "a6f34d910a68f1292e832a31b1816f7c99e09a170663bfa9c81dd15efc26b35b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "05c560c907ace4251166a52b1d4bdb59a6ea98328bbabf3f18422cbf0809763e"
     }
   }
